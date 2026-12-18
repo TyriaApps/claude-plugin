@@ -1,7 +1,6 @@
 ---
 name: event-registration-form
-description: This skill should be used when the user wants a Tyria form that signs people up for a sales event, for example "make a registration form for our seminar", "set up event sign-ups in Tyria", "create an RSVP form for the March event", or "link this form to an event".
-version: 0.1.0
+description: This skill should be used when the user wants a Tyria form that signs people up for a sales event, seminar, webinar or workshop, for example "make a registration form for our seminar", "collect attendees for the workshop", "set up event sign-ups in Tyria", "create an RSVP form for the March event", or "link this form to an event".
 ---
 
 # Set up an event registration form
@@ -12,7 +11,7 @@ Build a Tyria form whose respondents become leads (or prospects or clients) link
 
 1. **Find or create the event.**
    - Look for it with `sales-events.list` (add `startDate` and `endDate` to narrow by date) and confirm the right one with the user. Note its id.
-   - If it doesn't exist yet: call `sales-events.fields.get`, then `sales-events.create` with `record` holding `name` and the schedule fields (`eventStartDate` as `YYYY-MM-DD`, `eventStartTime` and `eventEndTime` as `HH:MM`, `timezone`, or `eventAllDay`). An owner id comes from `members.list`.
+   - If it doesn't exist yet: call `sales-events.fields.get`, then `sales-events.create` with `record` holding `name` and the schedule fields (`eventStartDate` as `YYYY-MM-DD`, `eventStartTime` and `eventEndTime` as `HH:MM`, `timezone`, or `eventAllDay`). An owner is optional; if the user names one, get the id from `members.list`.
 
 2. **Decide who the form creates.** Usually a lead. Ask if unsure. Call `leads.fields.get` (or the prospects or clients version) to get the contact field keys, and `forms.questionTypes.get` for question types.
 
@@ -29,7 +28,8 @@ Build a Tyria form whose respondents become leads (or prospects or clients) link
 ```
 
    - The `entity-select` question with `entityType: "sales-event"` and `profileFieldKey: "salesEventId"` is what links each respondent to the event. Use `"sub-event"` and `"subEventId"` for a sub-event. An `event-details` question only displays the event and does not register anyone.
-   - Use only field keys returned by the fields tool. Never guess them.
+   - Use only field keys returned by the fields tool, and follow its shape (for example separate first and last name fields). Never guess them.
+   - Respondents pick the event from a list of the workspace's events. If the user wants the form for one event only, tell them so and suggest they check the form in Tyria before sharing it.
 
 4. **Check it.** Call `forms.get` and show the user the questions and sharing level.
 

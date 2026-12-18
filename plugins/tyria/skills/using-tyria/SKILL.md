@@ -1,12 +1,13 @@
 ---
 name: using-tyria
-description: This skill should be used whenever Claude works with the user's Tyria workspace through the Tyria tools, for example "look up a lead in Tyria", "create a client", "update this deal", "make a Tyria form", "send a form link", "what's on my Tyria calendar", or when a Tyria tool returns FORBIDDEN, VALIDATION_FAILED, RATE_LIMITED or an unexpected result.
-version: 0.1.0
+description: Background rules for any Tyria task. This skill should be used whenever Claude works with the user's Tyria workspace through the Tyria tools, for example "look up a lead in Tyria", "create a client", "update this deal", "make a Tyria form", "send a form link", "what's on my Tyria calendar", or when a Tyria tool returns FORBIDDEN, VALIDATION_FAILED, RATE_LIMITED or an unexpected result.
 ---
 
 # Using Tyria from Claude
 
 The Tyria tools act inside the user's Tyria workspace as the signed-in member. Every call is limited to what that member can already do in the Tyria app, and `tools/list` only shows tools they can use. If a tool is missing or returns `FORBIDDEN`, the member lacks that permission in Tyria: say so plainly and suggest asking a workspace admin. Never try to work around it.
+
+Talk to the user in plain language. Don't show tool names, error codes or field keys unless they ask.
 
 For the full tool list by area, read [references/tools.md](references/tools.md).
 
@@ -32,7 +33,7 @@ Every write tool needs an `idempotencyKey`: 16 to 128 characters of letters, dig
 
 ## Forms
 
-- Forms have no draft or published state. A form takes submissions as soon as it exists, from whoever its sharing level allows. `sharingLevel` is `workspace` (signed-in members only, the default) or `public` (anyone, including a website embed). Password and per-person sharing are set in the Tyria app.
+- Forms have no draft or published state. A form takes submissions as soon as it exists, from whoever its sharing level allows. Through these tools a form's `sharingLevel` is `workspace` (signed-in members only, the default) or `public` (anyone, including a website embed); password and individual-code sharing for the whole form are set in the Tyria app.
 - `forms.questionTypes.get` lists every question type and the settings each one takes. Each question needs an `id` unique in the form, a `type` and a `label`.
 - **Link a form to a sales event:** add an `entity-select` question with `entityType: "sales-event"` and `profileFieldKey: "salesEventId"`. The event the respondent picks becomes their Linked Event when the form captures a lead, prospect or client. (For a sub-event use `entityType: "sub-event"` and `profileFieldKey: "subEventId"`.) An `event-details` question only shows event details; it does not register anyone.
 - To fill a contact field from an answer, set `profileFieldKey` on the question to a key from `leads.fields.get`, `prospects.fields.get` or `clients.fields.get`.
@@ -40,7 +41,7 @@ Every write tool needs an `idempotencyKey`: 16 to 128 characters of letters, dig
 
 ## Share links
 
-`forms.shares.create` makes a share link for a form, optionally tied to one record (`entityType`, `entityId`). `accessLevel` is `public` (anyone with the link), `workspace` (signed-in members), `password` or `per-user`. The result includes `url`: that is the link to give people. `forms.send` can then send that share by email or SMS.
+A share link is separate from the form's own sharing: it is one link with its own access rule. `forms.shares.create` makes one for a form, optionally tied to one record (`entityType`, `entityId`). `accessLevel` is `public` (anyone with the link), `workspace` (signed-in members), `password` or `per-user` (an individual code per person). The result includes `url`: that is the link to give people. Website embeds and affiliate branding need the form's direct link instead (`/forms/FORM_ID?workspaceId=...`): the user copies it from the form in the Tyria app. `forms.send` can then send that share by email or SMS.
 
 ## Ask before anything that leaves Tyria or can't be undone
 

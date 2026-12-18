@@ -10,7 +10,8 @@
       "name": "tyria",
       "source": "./plugins/tyria",
       "description": "Work with your Tyria workspace from Claude (leads, clients, deals, forms, events and more), and add Tyria booking, form and affiliate embeds to your website.",
-      "category": "productivity"
+      "category": "productivity",
+      "version": "0.1.0"
     }
   ]
 }

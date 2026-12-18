@@ -1,7 +1,6 @@
 ---
 name: website-embeds
 description: This skill should be used when the user wants to put Tyria on their own website, such as "add a Tyria booking widget to my site", "embed my Tyria form", "send form visitors straight to booking", "track affiliate clicks", "set up the affiliate click script", "show the affiliate's logo on my form", or when a Tyria embed, routing preset, form prefill or affiliate link is not working.
-version: 0.1.0
 ---
 
 # Tyria website embeds
@@ -27,7 +26,7 @@ Always use install code copied from Tyria. Never invent a workspace slug, form i
 
 ## Common setups
 
-1. **Affiliate link to form.** A visitor arrives with `?affiliate=` or `?aff=`. The affiliate tracking script records the click with Tyria and adds the tracking id to Tyria form links and hidden form fields, so the submission is credited to the affiliate.
+1. **Affiliate link to form.** A visitor arrives with `?affiliate=`, `?aff=` or `?tyria_affiliate=`. The affiliate tracking script records the click with Tyria and adds the tracking id to Tyria form links and hidden form fields, so the submission is credited to the affiliate.
 2. **Form, then booking, on one page.** With the SDK, the form's `tyria:form-submitted` event includes a short-lived booking handoff. Pass it to the booking widget with `setContextCapability()` so the visitor doesn't type their details twice. With the iframe embeds, load the form and the booking widget from the same Tyria origin and the hand-off happens on its own. Either way, the website's address must be listed as a trusted origin on the appointment type.
 3. **Fixed routing for one page.** Create a routing preset on the appointment type (for example "website-sales" for round robin, or one provider's page) and put its id on the embed.
 4. **Affiliate-branded form.** Add `?affiliate=aff_...` to a direct form link to show the affiliate's logo and name. Branding never records attribution: use the tracking script for that.
@@ -37,7 +36,7 @@ Always use install code copied from Tyria. Never invent a workspace slug, form i
 
 - Treat anything from the web page (prefill values, URL parameters, contact ids) as untrusted. Tyria checks the workspace, record, website origin and slot again on its side.
 - Never put personal or health information, contact ids, or tracking secrets in embed URLs, HTML attributes, page URLs, logs, screenshots or analytics.
-- Booking handoffs and capabilities stay in page memory (at most same-origin session storage, used within minutes): never in markup, URLs, logs or analytics.
+- A booking handoff from a form stays in page memory (at most same-origin session storage, used within minutes). A booking token made by your server stays in memory only. Neither ever goes in markup, URLs, logs or analytics.
 - `setContext()` only fills in display defaults. It never grants access to a record and never changes routing. Routing for a specific visitor needs a preset or a signed token.
 - Partner tracking ids that drive payouts (for example Everflow transaction ids) can be faked in the browser. Check them with the partner on a server before paying out.
 - Never add `unsafe-inline` or wildcard sources to the site's Content Security Policy for these embeds.

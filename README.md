@@ -7,7 +7,7 @@ Connect Claude to your Tyria workspace. Ask Claude to find and update leads, pro
 - **Tyria connector**: Claude talks to Tyria at `https://www.tyriacore.app/api/mcp/mcp` as you, after you sign in.
 - **Skills**:
   - `using-tyria`: how to work with Tyria safely (fields first, idempotency keys, forms, share links, what needs a confirm).
-  - `find-and-update-records`: find leads, prospects, clients or deals and change them in bulk.
+  - `find-and-update-records`: find leads, prospects, clients, deals or vendors and change them.
   - `event-registration-form`: build a form that signs people up for a sales event, then share it.
   - `website-embeds`: add Tyria appointment booking, forms, affiliate click tracking and affiliate branding to your website.
 

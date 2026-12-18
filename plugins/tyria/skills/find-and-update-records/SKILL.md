@@ -1,7 +1,6 @@
 ---
 name: find-and-update-records
-description: This skill should be used when the user wants to find Tyria leads, prospects, clients or deals and change them, for example "move all new leads from last week to Contacted", "assign these leads to Sam", "update the phone number on this client", "close out these deals", or "clean up my lead statuses".
-version: 0.1.0
+description: This skill should be used when the user wants to find Tyria leads, prospects, clients, deals or vendors and change them, for example "move all new leads from last week to Contacted", "assign these leads to Sam", "update the phone number on this client", "close out these deals", or "clean up my lead statuses".
 ---
 
 # Find and update records in Tyria
@@ -11,15 +10,16 @@ Find the right leads, prospects, clients or deals, show the user what will chang
 ## Steps
 
 1. **Learn the fields.** Call `leads.fields.get` (or `prospects.fields.get`, `clients.fields.get`, `deals.fields.get`). Note the field keys, allowed choices and status values. Never guess a status or field key.
+   Vendors have no fields tool: read one vendor with `vendors.get` first to see its fields, then use `vendors.list` and `vendors.update` the same way.
 
 2. **Find the records.**
    - `leads.list` (and the other `.list` tools) returns id, display id, name, status, owner and dates, 25 per page, up to 100 with `limit`. Filter by `status` when that helps. Page with `offset` until the list runs out.
-   - Lists don't search by name or other fields. To match on something else, read candidates with `leads.get` and check them, or ask the user for display ids.
+   - Lists don't search by name or other fields. Ask the user to narrow it first (status, owner, dates or display ids). If records still need checking one by one with `leads.get`, say how many first: it is slow at 120 calls a minute.
    - Only records the member can see come back. A record outside their view reads as not found.
 
 3. **Resolve owners.** If the change involves an owner, call `members.list` and match the person by name. Ask if more than one member matches.
 
-4. **Show the plan.** List each record (display id and name) with the exact change. For more than a few records, or any delete, wait for a clear yes.
+4. **Show the plan.** List each record (display id and name) with the exact change. For more than 5 records, any deal amount change, or any delete, wait for a clear yes.
 
 5. **Update.** Call `leads.update` (or the prospects, clients or deals version) once per record:
    - `id`, a fresh `idempotencyKey` per record, and only the changed fields in `patch`;
