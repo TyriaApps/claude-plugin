@@ -1,0 +1,16 @@
+{
+  "name": "tyria",
+  "owner": {
+    "name": "Tyria",
+    "url": "https://www.tyriacore.app"
+  },
+  "description": "The Tyria plugin for Claude: connect your Tyria workspace and add Tyria embeds to your website.",
+  "plugins": [
+    {
+      "name": "tyria",
+      "source": "./plugins/tyria",
+      "description": "Work with your Tyria workspace from Claude (leads, clients, deals, forms, events and more), and add Tyria booking, form and affiliate embeds to your website.",
+      "category": "productivity"
+    }
+  ]
+}

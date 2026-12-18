@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "tyria": {
+      "type": "http",
+      "url": "https://www.tyriacore.app/api/mcp/mcp"
+    }
+  }
+}
